@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zylo - Sistema Premium de Reservas Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Desktop Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">Z</div>
+                <div class="logo-text">Zylo</div>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active" onclick="navigateTo('homePage')">
+                            <span class="nav-icon"><i class="fas fa-home"></i></span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="navigateTo('servicePage')">
+                            <span class="nav-icon"><i class="fas fa-cut"></i></span>
+                            <span>Reservar</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="navigateTo('appointmentsPage')">
+                            <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+                            <span>Mis Turnos</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="navigateTo('profilePage')">
+                            <span class="nav-icon"><i class="fas fa-user"></i></span>
+                            <span>Mi Perfil</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="navigateTo('galleryPage')">
+                            <span class="nav-icon"><i class="fas fa-images"></i></span>
+                            <span>Galería</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="navigateTo('settingsPage')">
+                            <span class="nav-icon"><i class="fas fa-cog fa-spin"></i></span>
+                            <span>Configuración</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Mobile Header -->
+            <header class="mobile-header">
+                <div class="header-content">
+                    <h1 class="header-title">
+                        <span>✨</span> Zylo
+                    </h1>
+                    <div class="header-actions">
+                        <button class="icon-btn" onclick="toggleTheme()" id="themeToggleMobile">
+                            <span><i class="fas fa-sun"></i></span>
+                        </button>
+                        <button class="icon-btn" onclick="showNotifications()">
+                            <span><i class="fas fa-bell fa-shake"></i></span>
+                        </button>
+                        <button class="icon-btn" onclick="navigateTo('profilePage')">
+                            <span><i class="fas fa-user"></i></span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Desktop Header -->
+            <header class="desktop-header" style="display: none;">
+                <div class="header-content">
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <div class="header-actions">
+                        <button class="icon-btn" onclick="toggleTheme()" id="themeToggleDesktop">
+                            <span><i class="fas fa-sun"></i></span>
+                        </button>
+                        <button class="icon-btn" onclick="showNotifications()">
+                            <span><i class="fas fa-bell fa-shake"></i></span>
+                        </button>
+                        <button class="icon-btn" onclick="navigateTo('profilePage')">
+                            <span><i class="fas fa-user"></i></span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Home/Dashboard Page -->
+            <div class="page active" id="homePage">
+                <!-- Mobile Dashboard (existing) -->
+                <div class="mobile-dashboard">
+                    <div class="hero-section">
+                        <!-- Video Background -->
+                        <div class="video-background">
+                            <video autoplay muted loop playsinline class="hero-video">
+                                <!-- Fallback to elegant pattern if video doesn't load -->
+                                <source src="assets/fondo.mp4" type="video/mp4">
+                            </video>
+                            <div class="video-overlay"></div>
+                            <!-- Fallback animated background -->
+                            <div class="animated-bg"></div>
+                        </div>
+                        
+                        <!-- Content over video -->
+                        <div class="hero-content">
+                            <h1 class="hero-title">Bienvenido de nuevo</h1>
+                            <p class="hero-subtitle">Tu próximo look está a un clic de distancia</p>
+                        </div>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Citas este mes</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-star fa-beat"></i></div>
+                            <div class="stat-value">4.9</div>
+                            <div class="stat-label">Calificación promedio</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-percentage"></i></div>
+                            <div class="stat-value">15%</div>
+                            <div class="stat-label">Descuento disponible</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-trophy fa-bounce"></i></div>
+                            <div class="stat-value">Gold</div>
+                            <div class="stat-label">Nivel de membresía</div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div style="margin-top: 3rem;">
+                        <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--accent-gold);">Acciones Rápidas</h2>
+                        <div style="display: grid; gap: 1rem;">
+                            <button class="btn btn-primary btn-block" onclick="navigateTo('servicePage')">
+                                <span>✂️</span> Reservar Nuevo Turno
+                            </button>
+                            <button class="btn btn-secondary btn-block" onclick="navigateTo('appointmentsPage')">
+                                <span>📋</span> Ver Mis Turnos
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Appointment -->
+                    <div style="margin-top: 3rem;">
+                        <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--accent-gold);">Próxima Cita</h2>
+                        <div class="appointment-card confirmed">
+                            <div class="appointment-header">
+                                <div class="appointment-service">Corte de Cabello Premium</div>
+                                <span class="status-badge confirmed">Confirmado</span>
+                            </div>
+                            <div class="appointment-details">
+                                <div class="detail-item">
+                                    <span class="detail-icon"><i class="fas fa-calendar-alt"></i></span>
+                                    <span>Mañana, 15 de Septiembre</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon"><i class="fas fa-clock"></i></span>
+                                    <span>10:30 AM</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon"><i class="fas fa-user-tie"></i></span>
+                                    <span>Carlos Mendoza - Barbero Senior</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desktop Dashboard (new enhanced version) -->
+                <div class="desktop-dashboard">
+                    <!-- Welcome Section -->
+                    <div class="hero-section" style="min-height: 200px; margin-bottom: 2rem;">
+                        <div class="video-background">
+                            <video autoplay muted loop playsinline class="hero-video">
+                                <source src="assets/fondo.mp4" type="video/mp4">
+                            </video>
+                            <div class="video-overlay"></div>
+                            <div class="animated-bg"></div>
+                        </div>
+                        <div class="hero-content">
+                            <h1 class="hero-title">Panel de Control - Juan Pérez</h1>
+                            <p class="hero-subtitle">Gestiona tus citas y descubre nuestros servicios premium</p>
+                        </div>
+                    </div>
+
+                    <!-- Enhanced Stats Grid for Desktop -->
+                    <div class="desktop-stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Citas completadas</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                            <div class="stat-value">2</div>
+                            <div class="stat-label">Citas pendientes</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-star fa-beat"></i></div>
+                            <div class="stat-value">4.9</div>
+                            <div class="stat-label">Tu calificación</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-trophy fa-bounce"></i></div>
+                            <div class="stat-value">Gold</div>
+                            <div class="stat-label">Nivel VIP</div>
+                        </div>
+                    </div>
+
+                    <!-- Main Dashboard Grid -->
+                    <div class="dashboard-grid">
+                        <!-- Left Column - Main Content -->
+                        <div class="dashboard-main">
+                            <!-- Quick Actions Enhanced -->
+                            <div class="widget-card">
+                                <div class="widget-header">
+                                    <h3 class="widget-title">Acciones Rápidas</h3>
+                                    <i class="widget-icon fas fa-bolt"></i>
+                                </div>
+                                <div class="quick-actions-grid">
+                                    <div class="quick-action-card" onclick="navigateTo('servicePage')">
+                                        <div class="quick-action-content">
+                                            <div class="quick-action-icon">✂️</div>
+                                            <div class="quick-action-title">Nueva Reserva</div>
+                                        </div>
+                                    </div>
+                                    <div class="quick-action-card" onclick="navigateTo('appointmentsPage')">
+                                        <div class="quick-action-content">
+                                            <div class="quick-action-icon">📅</div>
+                                            <div class="quick-action-title">Mis Turnos</div>
+                                        </div>
+                                    </div>
+                                    <div class="quick-action-card" onclick="navigateTo('galleryPage')">
+                                        <div class="quick-action-content">
+                                            <div class="quick-action-icon">📷</div>
+                                            <div class="quick-action-title">Galería</div>
+                                        </div>
+                                    </div>
+                                    <div class="quick-action-card" onclick="navigateTo('profilePage')">
+                                        <div class="quick-action-content">
+                                            <div class="quick-action-icon">👤</div>
+                                            <div class="quick-action-title">Mi Perfil</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Charts Row -->
+                            <div class="dashboard-row">
+                                <!-- Appointments Chart -->
+                                <div class="widget-card">
+                                    <div class="widget-header">
+                                        <h3 class="widget-title">Citas por Mes</h3>
+                                        <i class="widget-icon fas fa-chart-bar"></i>
+                                    </div>
+                                    <div class="chart-container" id="appointmentsChart">
+                                        <!-- Chart bars will be generated by JavaScript -->
+                                    </div>
+                                </div>
+
+                                <!-- Services Chart -->
+                                <div class="widget-card">
+                                    <div class="widget-header">
+                                        <h3 class="widget-title">Servicios Favoritos</h3>
+                                        <i class="widget-icon fas fa-heart"></i>
+                                    </div>
+                                    <div style="display: grid; gap: 1rem; padding: 1rem 0;">
+                                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                                            <span style="display: flex; align-items: center; gap: 0.5rem;">
+                                                <span>✂️</span> Corte Premium
+                                            </span>
+                                            <div style="flex: 1; margin: 0 1rem; height: 8px; background: var(--surface-elevated); border-radius: 4px; overflow: hidden;">
+                                                <div style="width: 85%; height: 100%; background: var(--gradient-primary);"></div>
+                                            </div>
+                                            <span style="color: var(--accent-gold); font-weight: 600;">85%</span>
+                                        </div>
+                                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                                            <span style="display: flex; align-items: center; gap: 0.5rem;">
+                                                <span>🧔</span> Arreglo Barba
+                                            </span>
+                                            <div style="flex: 1; margin: 0 1rem; height: 8px; background: var(--surface-elevated); border-radius: 4px; overflow: hidden;">
+                                                <div style="width: 65%; height: 100%; background: var(--gradient-primary);"></div>
+                                            </div>
+                                            <span style="color: var(--accent-gold); font-weight: 600;">65%</span>
+                                        </div>
+                                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                                            <span style="display: flex; align-items: center; gap: 0.5rem;">
+                                                <span>🎨</span> Coloración
+                                            </span>
+                                            <div style="flex: 1; margin: 0 1rem; height: 8px; background: var(--surface-elevated); border-radius: 4px; overflow: hidden;">
+                                                <div style="width: 30%; height: 100%; background: var(--gradient-primary);"></div>
+                                            </div>
+                                            <span style="color: var(--accent-gold); font-weight: 600;">30%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Upcoming Appointments -->
+                            <div class="widget-card dashboard-full-width">
+                                <div class="widget-header">
+                                    <h3 class="widget-title">Próximas Citas</h3>
+                                    <i class="widget-icon fas fa-calendar-alt"></i>
+                                </div>
+                                <div style="display: grid; gap: 1rem;">
+                                    <div class="appointment-card confirmed">
+                                        <div class="appointment-header">
+                                            <div class="appointment-service">Corte de Cabello Premium</div>
+                                            <span class="status-badge confirmed">Confirmado</span>
+                                        </div>
+                                        <div class="appointment-details">
+                                            <div class="detail-item">
+                                                <span class="detail-icon"><i class="fas fa-calendar-alt"></i></span>
+                                                <span>Mañana, 15 de Septiembre - 10:30 AM</span>
+                                            </div>
+                                            <div class="detail-item">
+                                                <span class="detail-icon"><i class="fas fa-user-tie"></i></span>
+                                                <span>Carlos Mendoza - Barbero Senior</span>
+                                            </div>
+                                            <div class="detail-item">
+                                                <span class="detail-icon"><i class="fas fa-dollar-sign"></i></span>
+                                                <span>$25.000</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Sidebar -->
+                        <div class="dashboard-sidebar">
+                            <!-- Mini Calendar -->
+                            <div class="widget-card">
+                                <div class="widget-header">
+                                    <h3 class="widget-title">Calendario</h3>
+                                    <i class="widget-icon fas fa-calendar"></i>
+                                </div>
+                                <div class="mini-calendar">
+                                    <div class="mini-calendar-header">
+                                        <div class="mini-calendar-month">Septiembre 2025</div>
+                                    </div>
+                                    <div class="mini-calendar-grid" id="miniCalendar">
+                                        <!-- Calendar will be generated by JavaScript -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Activity Feed -->
+                            <div class="widget-card">
+                                <div class="widget-header">
+                                    <h3 class="widget-title">Actividad Reciente</h3>
+                                    <i class="widget-icon fas fa-history"></i>
+                                </div>
+                                <div style="max-height: 300px; overflow-y: auto;">
+                                    <div class="activity-item">
+                                        <div class="activity-icon">✂️</div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">Cita completada</div>
+                                            <div class="activity-time">Hace 2 días</div>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon">⭐</div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">Calificación enviada: 5.0</div>
+                                            <div class="activity-time">Hace 3 días</div>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon">📅</div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">Cita reprogramada</div>
+                                            <div class="activity-time">Hace 5 días</div>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon">🎁</div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">Descuento 15% aplicado</div>
+                                            <div class="activity-time">Hace 1 semana</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Membership Progress -->
+                            <div class="widget-card">
+                                <div class="widget-header">
+                                    <h3 class="widget-title">Progreso VIP</h3>
+                                    <i class="widget-icon fas fa-crown"></i>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div class="progress-ring">
+                                        <svg width="80" height="80">
+                                            <circle class="progress-ring-circle" cx="40" cy="40" r="35" style="stroke-dashoffset: 75.36;"></circle>
+                                            <circle class="progress-ring-circle active" cx="40" cy="40" r="35" style="stroke-dashoffset: 75.36;"></circle>
+                                        </svg>
+                                    </div>
+                                    <div style="margin-bottom: 1rem;">
+                                        <div style="font-size: 1.5rem; font-weight: 600; color: var(--accent-gold); margin-bottom: 0.25rem;">Nivel Gold</div>
+                                        <div style="font-size: 0.9rem; color: var(--text-secondary);">8 de 12 citas para Platinum</div>
+                                    </div>
+                                    <div style="background: var(--surface-elevated); border-radius: 10px; padding: 1rem; font-size: 0.8rem; color: var(--text-secondary);">
+                                        🎁 Beneficios actuales:<br>
+                                        • 15% descuento<br>
+                                        • Reservas prioritarias<br>
+                                        • Servicios premium
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Selection Page -->
+            <div class="page" id="servicePage">
+                <h1 style="font-size: 2rem; margin-bottom: 1rem; text-align: center; color: var(--accent-gold);">
+                    Nuestros Servicios
+                </h1>
+                <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem;">
+                    Selecciona el servicio que deseas reservar
+                </p>
+
+                <div class="services-grid">
+                    <div class="service-card" onclick="selectService('haircut', 'Corte de Cabello Premium', 25000, 45, this)">
+                        <div class="service-content">
+                            <div class="service-icon"><i class="fas fa-cut fa-beat-fade"></i></div>
+                            <h3 class="service-title">Corte de Cabello Premium</h3>
+                            <p class="service-description">
+                                Corte personalizado con asesoría de estilo, lavado y styling profesional
+                            </p>
+                            <div class="service-footer">
+                                <span class="service-price">$25.000</span>
+                                <span class="service-duration">
+                                    <span>⏱️</span> 45 min
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="service-card" onclick="selectService('beard', 'Arreglo de Barba', 15000, 30, this)">
+                        <div class="service-content">
+                            <div class="service-icon"><i class="fas fa-user-tie fa-beat-fade"></i></div>
+                            <h3 class="service-title">Arreglo de Barba</h3>
+                            <p class="service-description">
+                                Perfilado profesional, hidratación y aceites especiales para barba
+                            </p>
+                            <div class="service-footer">
+                                <span class="service-price">$15.000</span>
+                                <span class="service-duration">
+                                    <span>⏱️</span> 30 min
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="service-card" onclick="selectService('combo', 'Combo Completo', 35000, 60, this)">
+                        <div class="service-content">
+                            <div class="service-icon"><i class="fas fa-spa fa-beat-fade"></i></div>
+                            <h3 class="service-title">Combo Completo</h3>
+                            <p class="service-description">
+                                Corte de cabello + Arreglo de barba con descuento especial
+                            </p>
+                            <div class="service-footer">
+                                <span class="service-price">$35.000</span>
+                                <span class="service-duration">
+                                    <span>⏱️</span> 60 min
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="service-card" onclick="selectService('coloring', 'Coloración', 45000, 90, this)">
+                        <div class="service-content">
+                            <div class="service-icon"><i class="fas fa-palette fa-beat-fade"></i></div>
+                            <h3 class="service-title">Coloración</h3>
+                            <p class="service-description">
+                                Tintes profesionales, decoloración y tratamientos de color
+                            </p>
+                            <div class="service-footer">
+                                <span class="service-price">$45.000</span>
+                                <span class="service-duration">
+                                    <span>⏱️</span> 90 min
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="service-card" onclick="selectService('treatment', 'Tratamiento Capilar', 30000, 45, this)">
+                        <div class="service-content">
+                            <div class="service-icon"><i class="fas fa-hands-helping fa-beat-fade"></i></div>
+                            <h3 class="service-title">Tratamiento Capilar</h3>
+                            <p class="service-description">
+                                Hidratación profunda, keratina y masaje relajante
+                            </p>
+                            <div class="service-footer">
+                                <span class="service-price">$30.000</span>
+                                <span class="service-duration">
+                                    <span>⏱️</span> 45 min
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="service-card" onclick="selectService('kids', 'Corte Infantil', 18000, 30, this)">
+                        <div class="service-content">
+                            <div class="service-icon"><i class="fas fa-baby fa-beat-fade"></i></div>
+                            <h3 class="service-title">Corte Infantil</h3>
+                            <p class="service-description">
+                                Servicio especializado para niños con ambiente divertido
+                            </p>
+                            <div class="service-footer">
+                                <span class="service-price">$18.000</span>
+                                <span class="service-duration">
+                                    <span>⏱️</span> 30 min
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Date & Time Selection Page -->
+            <div class="page" id="datetimePage">
+                <h1 style="font-size: 2rem; margin-bottom: 2rem; text-align: center; color: var(--accent-gold);">
+                    Selecciona Fecha y Hora
+                </h1>
+
+                <!-- Calendar -->
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <h3 class="calendar-title">Septiembre 2025</h3>
+                        <div class="calendar-nav">
+                            <button class="calendar-nav-btn">←</button>
+                            <button class="calendar-nav-btn">→</button>
+                        </div>
+                    </div>
+                    
+                    <div class="calendar-weekdays">
+                        <div class="weekday">Dom</div>
+                        <div class="weekday">Lun</div>
+                        <div class="weekday">Mar</div>
+                        <div class="weekday">Mié</div>
+                        <div class="weekday">Jue</div>
+                        <div class="weekday">Vie</div>
+                        <div class="weekday">Sáb</div>
+                    </div>
+                    
+                    <div class="calendar-days">
+                        <div class="calendar-day disabled">31</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-01')">1</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-02')">2</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-03')">3</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-04')">4</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-05')">5</div>
+                        <div class="calendar-day today" onclick="selectDate(this, '2025-09-06')">6</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-07')">7</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-08')">8</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-09')">9</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-10')">10</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-11')">11</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-12')">12</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-13')">13</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-14')">14</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-15')">15</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-16')">16</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-17')">17</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-18')">18</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-19')">19</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-20')">20</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-21')">21</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-22')">22</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-23')">23</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-24')">24</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-25')">25</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-26')">26</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-27')">27</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-28')">28</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-29')">29</div>
+                        <div class="calendar-day" onclick="selectDate(this, '2025-09-30')">30</div>
+                    </div>
+                </div>
+
+                <!-- Time Slots -->
+                <div class="time-slots-container">
+                    <div class="time-slots-header">
+                        <h3 class="time-slots-title">Horarios Disponibles</h3>
+                    </div>
+                    
+                    <div class="time-period-tabs">
+                        <button class="period-tab active" onclick="filterTimeSlots('morning')">Mañana</button>
+                        <button class="period-tab" onclick="filterTimeSlots('afternoon')">Tarde</button>
+                        <button class="period-tab" onclick="filterTimeSlots('evening')">Noche</button>
+                    </div>
+                    
+                    <div class="time-slots-grid" id="timeSlotsGrid">
+                        <div class="time-slot" onclick="selectTime(this, '09:00')">09:00</div>
+                        <div class="time-slot" onclick="selectTime(this, '09:30')">09:30</div>
+                        <div class="time-slot" onclick="selectTime(this, '10:00')">10:00</div>
+                        <div class="time-slot unavailable">10:30</div>
+                        <div class="time-slot" onclick="selectTime(this, '11:00')">11:00</div>
+                        <div class="time-slot" onclick="selectTime(this, '11:30')">11:30</div>
+                        <div class="time-slot" onclick="selectTime(this, '12:00')">12:00</div>
+                        <div class="time-slot" onclick="selectTime(this, '12:30')">12:30</div>
+                    </div>
+                </div>
+
+                <!-- Continue Button -->
+                <div style="margin-top: 2rem;">
+                    <button class="btn btn-primary btn-block" id="continueBtn" onclick="proceedToConfirmation()" disabled>
+                        Continuar con la Reserva
+                    </button>
+                </div>
+            </div>
+
+            <!-- Confirmation Page -->
+            <div class="page" id="confirmationPage">
+                <div class="confirmation-modal">
+                    <div class="confirmation-header">
+                        <div class="confirmation-icon"><i class="fas fa-sparkles fa-beat"></i></div>
+                        <h2 class="confirmation-title">Confirmar Reserva</h2>
+                        <p class="confirmation-subtitle">Revisa los detalles de tu cita</p>
+                    </div>
+
+                    <div class="summary-list">
+                        <div class="summary-item">
+                            <span class="summary-label">Servicio</span>
+                            <span class="summary-value" id="confirmService">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Fecha</span>
+                            <span class="summary-value" id="confirmDate">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Hora</span>
+                            <span class="summary-value" id="confirmTime">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Duración</span>
+                            <span class="summary-value" id="confirmDuration">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Barbero</span>
+                            <span class="summary-value">Carlos Mendoza</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Total a Pagar</span>
+                            <span class="summary-value" id="confirmPrice" style="font-size: 1.3rem;">-</span>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; gap: 1rem;">
+                        <button class="btn btn-primary btn-block" onclick="confirmReservation()">
+                            <span>💎</span> Confirmar Reserva
+                        </button>
+                        <button class="btn btn-secondary btn-block" onclick="goBack()">
+                            Modificar Fecha/Hora
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments Page -->
+            <div class="page" id="appointmentsPage">
+                <h1 style="font-size: 2rem; margin-bottom: 2rem; text-align: center; color: var(--accent-gold);">
+                    Mis Turnos
+                </h1>
+
+                <div class="appointments-list">
+                    <div class="appointment-card confirmed">
+                        <div class="appointment-header">
+                            <div class="appointment-service">Corte de Cabello Premium</div>
+                            <span class="status-badge confirmed">Confirmado</span>
+                        </div>
+                        <div class="appointment-details">
+                            <div class="detail-item">
+                                <span class="detail-icon"><i class="fas fa-calendar-alt"></i></span>
+                                <span>15 de Septiembre, 2025</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon"><i class="fas fa-clock"></i></span>
+                                <span>10:30 AM</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon"><i class="fas fa-user-tie"></i></span>
+                                <span>Carlos Mendoza</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon"><i class="fas fa-dollar-sign"></i></span>
+                                <span>$25.000</span>
+                            </div>
+                        </div>
+                        <div class="appointment-actions">
+                            <button class="btn btn-secondary" onclick="cancelAppointment(this)">
+                                Cancelar
+                            </button>
+                            <button class="btn btn-primary" onclick="rescheduleAppointment(this)">
+                                Reprogramar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="appointment-card pending">
+                        <div class="appointment-header">
+                            <div class="appointment-service">Arreglo de Barba</div>
+                            <span class="status-badge pending">Pendiente</span>
+                        </div>
+                        <div class="appointment-details">
+                            <div class="detail-item">
+                                <span class="detail-icon"><i class="fas fa-calendar-alt"></i></span>
+                                <span>20 de Septiembre, 2025</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon"><i class="fas fa-clock"></i></span>
+                                <span>2:00 PM</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon"><i class="fas fa-user-tie"></i></span>
+                                <span>Miguel Torres</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon"><i class="fas fa-dollar-sign"></i></span>
+                                <span>$15.000</span>
+                            </div>
+                        </div>
+                        <div class="appointment-actions">
+                            <button class="btn btn-secondary" onclick="cancelAppointment(this)">
+                                Cancelar
+                            </button>
+                            <button class="btn btn-primary" onclick="rescheduleAppointment(this)">
+                                Reprogramar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Page (New) -->
+            <div class="page" id="profilePage">
+                <h1 style="font-size: 2rem; margin-bottom: 2rem; text-align: center; color: var(--accent-gold);">
+                    Mi Perfil
+                </h1>
+                <div style="text-align: center; padding: 3rem;">
+                    <div style="width: 120px; height: 120px; background: var(--gradient-primary); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+                        👤
+                    </div>
+                    <h2 style="margin-bottom: 0.5rem;">Juan Pérez</h2>
+                    <p style="color: var(--text-secondary);">Cliente Premium</p>
+                    <p style="color: var(--accent-gold); margin-top: 1rem;">📧 juan.perez@email.com</p>
+                    <p style="color: var(--accent-gold);">📱 +57 300 123 4567</p>
+                </div>
+            </div>
+
+            <!-- Gallery Page (New) -->
+            <div class="page" id="galleryPage">
+                <h1 style="font-size: 2rem; margin-bottom: 2rem; text-align: center; color: var(--accent-gold);">
+                    Galería de Trabajos
+                </h1>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem;">
+                    <div class="service-card" style="aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                        💇‍♂️
+                    </div>
+                    <div class="service-card" style="aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                        ✂️
+                    </div>
+                    <div class="service-card" style="aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                        🧔
+                    </div>
+                    <div class="service-card" style="aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                        💈
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page (New) -->
+            <div class="page" id="settingsPage">
+                <h1 style="font-size: 2rem; margin-bottom: 2rem; text-align: center; color: var(--accent-gold);">
+                    Configuración
+                </h1>
+                <div style="max-width: 600px; margin: 0 auto;">
+                    <div class="appointment-card">
+                        <h3 style="margin-bottom: 1rem;">Notificaciones</h3>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <span>Recordatorios por SMS</span>
+                            <label style="position: relative; display: inline-block; width: 60px; height: 30px;">
+                                <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                                <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: var(--accent-gold); border-radius: 30px;"></span>
+                            </label>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span>Ofertas y promociones</span>
+                            <label style="position: relative; display: inline-block; width: 60px; height: 30px;">
+                                <input type="checkbox" style="opacity: 0; width: 0; height: 0;">
+                                <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: var(--border-subtle); border-radius: 30px;"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation - Mobile -->
+        <nav class="bottom-nav">
+            <ul class="bottom-nav-list">
+                <li class="bottom-nav-item">
+                    <a href="#" class="bottom-nav-link active" onclick="navigateTo('homePage')">
+                        <span class="bottom-nav-icon"><i class="fas fa-home"></i></span>
+                        <span class="bottom-nav-label">Inicio</span>
+                    </a>
+                </li>
+                <li class="bottom-nav-item">
+                    <a href="#" class="bottom-nav-link" onclick="navigateTo('servicePage')">
+                        <span class="bottom-nav-icon"><i class="fas fa-cut"></i></span>
+                        <span class="bottom-nav-label">Reservar</span>
+                    </a>
+                </li>
+                <li class="bottom-nav-item">
+                    <a href="#" class="bottom-nav-link" onclick="navigateTo('appointmentsPage')">
+                        <span class="bottom-nav-icon"><i class="fas fa-calendar-alt"></i></span>
+                        <span class="bottom-nav-label">Turnos</span>
+                    </a>
+                </li>
+                <li class="bottom-nav-item">
+                    <a href="#" class="bottom-nav-link" onclick="navigateTo('galleryPage')">
+                        <span class="bottom-nav-icon"><i class="fas fa-images"></i></span>
+                        <span class="bottom-nav-label">Galería</span>
+                    </a>
+                </li>
+                <li class="bottom-nav-item">
+                    <a href="#" class="bottom-nav-link" onclick="navigateTo('profilePage')">
+                        <span class="bottom-nav-icon"><i class="fas fa-user"></i></span>
+                        <span class="bottom-nav-label">Perfil</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
